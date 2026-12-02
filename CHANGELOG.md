@@ -8,7 +8,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Fixed
 
 - Documentation: the feasibility of the constraints is qualified by the numerical rank of `A` (new limitation "Numerical rank").
-- Documentation: ρ = 0 refers to the system retained by the cutoff `rcond`; `fixed` is the final working set of Step 1 (a free variable can also end at a bound); an LP solver does not fail on an underdetermined problem but returns one of many optimal vertices. Found in an external review.
+- Documentation: ρ = 0 refers to the system retained by the cutoff `rcond`; `fixed` is the final working set of Step 1 (a free variable can also end at a bound); an LP solver does not fail on an underdetermined problem: it optimizes `c` over the feasible set (an underdetermined LP can have a unique optimum, or none if the objective is unbounded on the feasible set), whereas LPPinv fits the constraint rows and uses its norm criterion to select a solution. Found in an external review.
 
 ## [1.0.0] – 2026-11-28
 
