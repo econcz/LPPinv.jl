@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+LPPinv = "a086dbb2-a5f5-4ce1-b5fe-00101a9d39d2"
+
+[sources]
+LPPinv = {path = ".."}
+
+[compat]
+Documenter = "1"
