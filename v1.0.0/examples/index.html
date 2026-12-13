@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Examples · LPPinv.jl</title><meta name="title" content="Examples · LPPinv.jl"/><meta property="og:title" content="Examples · LPPinv.jl"/><meta property="twitter:title" content="Examples · LPPinv.jl"/><meta name="description" content="Documentation for LPPinv.jl."/><meta property="og:description" content="Documentation for LPPinv.jl."/><meta property="twitter:description" content="Documentation for LPPinv.jl."/><meta property="og:url" content="https://econcz.github.io/LPPinv.jl/examples/"/><meta property="twitter:url" content="https://econcz.github.io/LPPinv.jl/examples/"/><link rel="canonical" href="https://econcz.github.io/LPPinv.jl/examples/"/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../">LPPinv.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../">Home</a></li><li><a class="tocitem" href="../method/">How LPPinv Works</a></li><li class="is-active"><a class="tocitem" href>Examples</a><ul class="internal"><li><a class="tocitem" href="#1-lppinv-vs-an-lp-solver"><span>1. LPPinv vs. an LP Solver</span></a></li><li><a class="tocitem" href="#2-infeasible-constraints-soft-rows"><span>2. Infeasible Constraints: Soft Rows</span></a></li><li><a class="tocitem" href="#3-bounds-and-slack-signs"><span>3. Bounds and Slack Signs</span></a></li><li><a class="tocitem" href="#4-step-2-and-α"><span>4. Step 2 and α</span></a></li><li><a class="tocitem" href="#5-reading-the-results"><span>5. Reading the Results</span></a></li></ul></li><li><a class="tocitem" href="../reference/">User Reference</a></li><li><a class="tocitem" href="../troubleshooting/">Troubleshooting and Limitations</a></li><li><a class="tocitem" href="../versions/">Differences and Changes</a></li><li><a class="tocitem" href="../citing/">Citing and License</a></li><li><a class="tocitem" href="../api/">API</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li class="is-active"><a href>Examples</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Examples</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/econcz/LPPinv.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/econcz/LPPinv.jl/blob/main/docs/src/examples.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="examples"><a class="docs-heading-anchor" href="#examples">Examples</a><a id="examples-1"></a><a class="docs-heading-anchor-permalink" href="#examples" title="Permalink"></a></h1><h2 id="1-lppinv-vs-an-lp-solver"><a class="docs-heading-anchor" href="#1-lppinv-vs-an-lp-solver">1. LPPinv vs. an LP Solver</a><a id="1-lppinv-vs-an-lp-solver-1"></a><a class="docs-heading-anchor-permalink" href="#1-lppinv-vs-an-lp-solver" title="Permalink"></a></h2><pre><code class="language-julia hljs">using LPPinv, JuMP, HiGHS, Printf
+
+# LP: maximize x1 + 2 x2 subject to x1 + x2 ≤ 4, x1 - x2 ≤ 1, x1 + 3 x2 ≤ 9,
+# x ≥ 0
+
+c      = [-1.0, -2.0]                             # an LP solver minimizes c&#39;x
+A_ub   = [1.0  1.0;
+          1.0 -1.0;
+          1.0  3.0]
+b_ub   = [4.0, 1.0, 9.0]
+lp     = Model(HiGHS.Optimizer); set_silent(lp)   # the LP optimum (a vertex)
+@variable(lp, x[1:2] &gt;= 0)
+@constraint(lp, A_ub * x .&lt;= b_ub)
+@objective(lp, Min, c&#39; * x)
+optimize!(lp)
+x_lp   = value.(x)
+model  = lppinv(c = c, A_ub = A_ub, b_ub = b_ub)  # c is accepted, but not used
+
+# results
+x_hat  = vec(model.x)
+println(&quot;LP:     x = &quot;, round.(x_lp; digits = 4), &quot;  c&#39;x = &quot;,
+        round(c&#39; * x_lp; digits = 4))
+println(&quot;lppinv: x = &quot;, round.(x_hat; digits = 4), &quot;  c&#39;x = &quot;,
+        round(c&#39; * x_hat; digits = 4))
+println(&quot;slacks s = b_ub - A_ub * x: &quot;, round.(model.y; digits = 4))
+@printf(&quot;rho = %.1e  status: %s\n&quot;, model.rho, model.status[&quot;final&quot;])</code></pre><p>Output:</p><pre><code class="language-text hljs">LP:     x = [1.5, 2.5]  c&#39;x = -6.5
+lppinv: x = [2.0, 2.0]  c&#39;x = -6.0
+slacks s = b_ub - A_ub * x: [0.0, 1.0, 1.0]
+rho = 2.2e-16  status: optimal</code></pre><p>The LP solver (HiGHS via JuMP; both are installed with CLSPModels.jl, but must be added to the environment to be loaded) returns the optimum of the LP, the vertex (1.5, 2.5). LPPinv ignores <code>c</code> and returns the feasible point with the smallest ‖x‖² + ‖s‖², x = (2, 2): it lies on the first constraint (s₁ = 0) but is not a vertex, so it is a feasible, but not an optimal, solution of the LP.</p><ul><li><strong>ρ and status.</strong> Look first at ρ (<code>model.rho</code>) and <code>model.status</code>: ρ ≈ 0 means that the constraints are met (within the numerical rank of <code>A</code>, see <a href="../method/#the-estimator">The Estimator</a>), and <em>&quot;optimal&quot;</em> means that Step 2 was solved and verified.</li><li><strong>Slacks.</strong> The slacks of the inequality rows are returned in <code>model.y</code>.</li></ul><p>LPPinv is therefore no substitute for an LP solver when the objective matters; it is useful when a regularized point of an underdetermined, ill-posed or infeasible linear system is sought (see <a href="../method/#lppinv-versus-an-lp-solver">LPPinv versus an LP Solver</a>).</p><h2 id="2-infeasible-constraints-soft-rows"><a class="docs-heading-anchor" href="#2-infeasible-constraints-soft-rows">2. Infeasible Constraints: Soft Rows</a><a id="2-infeasible-constraints-soft-rows-1"></a><a class="docs-heading-anchor-permalink" href="#2-infeasible-constraints-soft-rows" title="Permalink"></a></h2><pre><code class="language-julia hljs">using LPPinv, Printf
+
+# Infeasible constraints: x1 + x2 ≤ 1 and x1 + x2 = 3, x ≥ 0
+
+A_ub   = [1.0 1.0]
+b_ub   = [1.0]
+A_eq   = [1.0 1.0]
+b_eq   = [3.0]
+for weight in (1.0, 1.0e3)  # weight of the equality row
+    model = lppinv(A_ub = A_ub, b_ub = b_ub, A_eq = weight * A_eq,
+                   b_eq = weight * b_eq)
+    x     = vec(model.x)
+    @printf(&quot;weight = %g: x = %s, x1 + x2 = %.4f, s = %.4f\n&quot;,
+            weight, round.(x; digits = 4), sum(x), model.y[1])
+    @printf(&quot;  rho = %.4f, residual = %.4f, step1 = %s, final = %s, \
+             kappaA = %.1f\n&quot;,
+            model.rho, model.residual, model.status[&quot;step1&quot;],
+            model.status[&quot;final&quot;], model.kappaA)
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">weight = 1: x = [1.0, 1.0], x1 + x2 = 2.0000, s = 0.0000
+  rho = 1.4142, residual = 1.4142, step1 = converged, final = optimal, kappaA = 3.2
+weight = 1000: x = [1.5, 1.5], x1 + x2 = 3.0000, s = 0.0000
+  rho = 2.0000, residual = 2.0000, step1 = converged, final = optimal, kappaA = 1414.2</code></pre><p>No x satisfies both rows. With equal weights, both rows are least-squares rows on their violated sides (s = 0), and the estimate is the compromise x1 + x2 = 2 with ρ = √2, which meets neither row.</p><p>Neither row is a hard constraint: scaling a row (and its right-hand side) by a large weight makes it nearly binding (here, the equality), at the cost of a larger κ(<code>A</code>); this is a penalty approach, and ρ then refers to the weighted system.</p><h2 id="3-bounds-and-slack-signs"><a class="docs-heading-anchor" href="#3-bounds-and-slack-signs">3. Bounds and Slack Signs</a><a id="3-bounds-and-slack-signs-1"></a><a class="docs-heading-anchor-permalink" href="#3-bounds-and-slack-signs" title="Permalink"></a></h2><pre><code class="language-julia hljs">using LPPinv, Printf
+
+# Bounds and slack signs: x1 + x2 + x3 ≤ 2, x1 - x3 = 0.5, x2 = 2.5
+# (infeasible for x ≥ 0)
+
+A_ub   = [1.0 1.0 1.0]
+b_ub   = [2.0]
+A_eq   = [1.0 0.0 -1.0;
+          0.0 1.0  0.0]
+b_eq   = [0.5, 2.5]
+for (label, kw) in [(&quot;x ≥ 0 (default)       &quot;, (;)),
+                    (&quot;x2 ≤ 2, x3 = 0.25     &quot;, (bounds = [(0, nothing), (0, 2),
+                                                          (0.25, 0.25)],)),
+                    (&quot;x ≥ 0, free slack     &quot;, (slack_sign = false,)),
+                    (&quot;x unbounded, s ≥ 0    &quot;, (non_negative = false,))]
+    model = lppinv(; A_ub = A_ub, b_ub = b_ub, A_eq = A_eq, b_eq = b_eq, kw...)
+    x     = vec(model.x)
+    @printf(&quot;%s: x = %s, s = %7.4f, rho = %.4f\n&quot;, label, round.(x; digits = 4),
+            model.y[1], model.rho)
+    @printf(&quot;%24sA_ub * x = %.4f, A_eq * x = %s\n&quot;, &quot;&quot;, (A_ub * x)[1],
+            round.(A_eq * x; digits = 4))
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">x ≥ 0 (default)       : x = [0.1667, 2.1667, 0.0], s =  0.0000, rho = 0.5774
+                        A_ub * x = 2.3333, A_eq * x = [0.1667, 2.1667]
+x2 ≤ 2, x3 = 0.25     : x = [0.25, 2.0, 0.25], s =  0.0000, rho = 0.8660
+                        A_ub * x = 2.5000, A_eq * x = [0.0, 2.0]
+x ≥ 0, free slack     : x = [0.5, 2.5, 0.0], s = -1.0000, rho = 0.0000
+                        A_ub * x = 3.0000, A_eq * x = [0.5, 2.5]
+x unbounded, s ≥ 0    : x = [-0.0, 2.5, -0.5], s =  0.0000, rho = 0.0000
+                        A_ub * x = 2.0000, A_eq * x = [0.5, 2.5]</code></pre><p>With x ≥ 0, the three rows cannot all be met (x2 = 2.5 and x1 ≥ 0.5 exceed the sum of 2), and the misfit is shared by the rows (ρ &gt; 0). The bounds are always met exactly: an upper bound x2 ≤ 2 and a fixed value x3 = 0.25 (lo = hi) restrict the solution further and increase ρ.</p><p>With <code>slack_sign = false</code>, the slack of the inequality row is free (s &lt; 0), so the row imposes no restriction and the equalities are met exactly. Without the default non-negativity (<code>non_negative = false</code>), the constraints are feasible with x3 &lt; 0 (the printed −0.0 is a rounded zero).</p><h2 id="4-step-2-and-α"><a class="docs-heading-anchor" href="#4-step-2-and-α">4. Step 2 and α</a><a id="4-step-2-and-α-1"></a><a class="docs-heading-anchor-permalink" href="#4-step-2-and-α" title="Permalink"></a></h2><pre><code class="language-julia hljs">using LPPinv, LinearAlgebra, Printf
+
+# Step 2: α selects among the equally well-fitting solutions (x ≥ 0,
+# inconsistent rows); x = vec(Xᵀ) (row by row), X ∈ ℝ^{3×3}: row sums
+# [1, 10, 10] and column sums [1, 10, 11] (21 vs 22), trace(X) ≤ 5
+
+A_eq   = Float64.([kron(I(3), ones(1, 3));   # row sums
+                   kron(ones(1, 3), I(3))])  # column sums
+b_eq   = [1.0, 10.0, 10.0, 1.0, 10.0, 11.0]
+A_ub   = reshape(Float64.(vec(I(3))), 1, 9)  # trace
+b_ub   = [5.0]
+models = [lppinv(A_ub = A_ub, b_ub = b_ub, A_eq = A_eq, b_eq = b_eq, alpha = a)
+          for a in (0.0, 0.5, 1.0)]          # Lasso, Elastic Net, Ridge
+for (a, model) in zip((0.0, 0.5, 1.0), models)
+    @printf(&quot;alpha = %.1f: rho = %.4f, residual = %.4f, solver = %s, \
+             final = %s\n&quot;,
+            a, model.rho, model.residual, model.status[&quot;solver&quot;],
+            model.status[&quot;final&quot;])
+    display(round.(permutedims(reshape(vec(model.x), 3, 3)); digits = 4))
+end
+println(&quot;trace slack s = &quot;, round(models[end].y[1]; digits = 4))
+try
+    lppinv(A_ub = A_ub, b_ub = b_ub, A_eq = A_eq, b_eq = b_eq,
+           alpha = [0.0, 1.0])
+catch e
+    println(sprint(showerror, e))
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">alpha = 0.0: rho = 0.4082, residual = 0.4082, solver = CLARABEL, final = optimal
+3×3 Matrix{Float64}:
+ 0.0     0.492   0.6747
+ 0.4142  2.2969  7.4556
+ 0.4191  7.0444  2.7031
+alpha = 0.5: rho = 0.4082, residual = 0.4082, solver = CLARABEL, final = optimal
+3×3 Matrix{Float64}:
+ 0.0     0.4167  0.75
+ 0.4167  2.3333  7.4167
+ 0.4167  7.0833  2.6667
+alpha = 1.0: rho = 0.4082, residual = 0.4082, solver = OSQP, final = optimal
+3×3 Matrix{Float64}:
+ 0.0     0.4167  0.75
+ 0.4167  2.3333  7.4167
+ 0.4167  7.0833  2.6667
+trace slack s = 0.0
+LPPinvError: alpha must be a single value in [0, 1]; selection by NRMSE was removed in 5.0.0.</code></pre><p>The row and column sums are inconsistent, so the smallest achievable residual under x ≥ 0 and trace(X) ≤ 5 is ρ = 0.4082, attained for every α (<code>residual</code> = <code>rho</code>).</p><p>α only selects among these solutions by their L1 and/or L2 distance to the unbounded anchor <code>zhat0</code>. For α = 0, this problem has many minimizers with the same L1 distance (15.3889, which the Elastic Net and Ridge solutions also attain), and the solver returns one of them: the printed Lasso table is one possible solution and can differ between versions, solvers and platforms, while ρ and the L1 distance do not (LPPinv.jl 1.0.0 returns the Lasso table of the rlppinv 3.1.0 and pylppinv 5.1.0 READMEs, within 10⁻⁷).</p><p>α must be a single value in [0, 1]: vectors of candidates, which were evaluated by NRMSE in earlier versions of rlppinv and pylppinv, throw an <code>LPPinvError</code> (the message refers to version 5.0.0 of the Python packages, which corresponds to rlppinv 3.0.0).</p><h2 id="5-reading-the-results"><a class="docs-heading-anchor" href="#5-reading-the-results">5. Reading the Results</a><a id="5-reading-the-results-1"></a><a class="docs-heading-anchor-permalink" href="#5-reading-the-results" title="Permalink"></a></h2><pre><code class="language-julia hljs">using LPPinv, CLSPModels, LinearAlgebra, Printf, Random
+
+# Reading the results: status, Step 1 vs Step 2, summary and a bootstrap t-test
+
+seed   = 123456789
+rng    = Xoshiro(seed)
+A_ub   = abs.(randn(rng, 10, 40))        # A_ub * x ≥ 0 for x ≥ 0
+b_ub   = 1.0 .+ rand(rng, 10)            # U(1, 2)
+A_eq   = randn(rng, 5, 40)
+b_eq   = A_eq * rand(rng, 40)            # consistent with x ≥ 0
+b_ub[1] = -1.0                           # infeasible first row
+model  = lppinv(A_ub = A_ub, b_ub = b_ub, A_eq = A_eq, b_eq = b_eq)
+
+# results
+for key in (&quot;step1&quot;, &quot;rho&quot;, &quot;final&quot;, &quot;solver&quot;, &quot;retry&quot;, &quot;polish&quot;, &quot;tol_v&quot;,
+            &quot;kkt_error&quot;, &quot;scale&quot;, &quot;bound_error&quot;, &quot;eq_error&quot;)
+    println(rpad(key, 12), &quot;: &quot;, get(model.status, key, &quot;-&quot;))
+end
+@printf(&quot;rho = %.6f  residual = %.6f\n&quot;, model.rho, model.residual)
+@printf(&quot;||zhat|| (Step 1) = %.6f  ||z|| (Step 2) = %.6f\n&quot;, norm(model.zhat),
+        norm(model.z))
+@printf(&quot;violation of the first row: %.6f\n&quot;,
+        dot(A_ub[1, :], vec(model.x)) - b_ub[1])
+
+display(summary(model))
+
+println(&quot;  Bootstrap t-test:&quot;)
+res    = ttest(model; sample_size = 30, seed = seed)
+for (key, val) in pairs(res)
+    @printf(&quot;    %s: %.6f\n&quot;, key, val)
+end</code></pre><p>Output:</p><pre><code class="language-text hljs">step1       : converged
+rho         : bvls
+final       : optimal
+solver      : OSQP
+retry       : nothing
+polish      : true
+tol_v       : 0.00012742931394159635
+kkt_error   : 7.475738940848023e-15
+scale       : false
+bound_error : 0.0
+eq_error    : 1.1118048329434163e-15
+rho = 2.472339  residual = 2.472339
+||zhat|| (Step 1) = 1.941540  ||z|| (Step 2) = 1.941540
+violation of the first row: 1.924602
+Estimator Configuration:
+  Generalized inverse:   Moore-Penrose
+  Iterations (r):                    1
+  Tolerance:                 1.490e-08
+  Final correction:               true
+  Regularization (α):           1.0000
+  Bounds (x):                 [0, inf]
+  Slack sign (S ≥ 0):             true
+  Column scaling:                false
+  Fixed variables:                  40
+
+Numerical Stability:
+  kappaC:                      10.4082
+  kappaB:                       1.0000
+  kappaA:                      10.4082
+  rank:                             15
+
+Goodness of Fit:
+  r2_partial:                      NaN
+  nrmse:                        0.4405
+  nrmse_partial:                   NaN
+  z_lower:        min=   -2.7779  max= 0.000e+00  mean=   -0.2668  sd=    0.6871
+  z_upper:        min= 0.000e+00  max=    4.8657  mean=    0.4673  sd=    1.2036
+  x_lower:        min=   -2.7779  max= 0.000e+00  mean=   -0.1601  sd=    0.5846
+  x_upper:        min= 0.000e+00  max=    4.8657  mean=    0.2805  sd=    1.0239
+  y_lower:        min=   -2.5518  max= 0.000e+00  mean=   -0.6935  sd=    0.9149
+  y_upper:        min= 0.000e+00  max=    4.4697  mean=    1.2147  sd=    1.6025
+
+  Bootstrap t-test:
+    p_one_left: 0.922163
+    p_one_right: 0.077837
+    p_two_sided: 0.155674
+    nrmse: 0.440510
+    mean_null: 0.415360
+    std_null: 0.094498
+    failures: 0.000000</code></pre><p><code>status</code> reports the outcome of the bounded first step (<code>step1</code>), the source of w* (<code>rho</code>), the outcome and solver of the second step (<code>final</code>, <code>solver</code>, <code>retry</code>, <code>polish</code>), the bound tolerance of the verification (<code>tol_v</code>; every equality row is also checked in its own terms, see the CLSPModels.jl README), the achieved errors (<code>kkt_error</code>, <code>bound_error</code>, <code>eq_error</code>) and <code>scale</code>; it is the reliable way to check a fit programmatically. Here Step 1 converged, Step 2 was solved and verified and the bounds hold exactly (<code>bound_error</code> = 0); the equal norms show that Step 2 leaves the Step 1 estimate unchanged here.</p><p>Since <code>A_ub</code>·x ≥ 0 for x ≥ 0, the first row (≤ −1) cannot be met; it is violated in least squares, while the other rows are traded off against it, and ρ &gt; 0. <em>Fixed variables</em> in the summary counts the components of z = (x, s) in the final working set of Step 1. The bootstrap t-test compares the observed NRMSE with the mean of NRMSE values from resampled residuals; see the CLSPModels.jl README for its interpretation.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../method/">« How LPPinv Works</a><a class="docs-footer-nextpage" href="../reference/">User Reference »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Sunday 13 December 2026 08:14">Sunday 13 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
