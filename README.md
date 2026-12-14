@@ -30,7 +30,7 @@ Pkg.add(["JuMP", "HiGHS"])
 
 ## Documentation
 
-The [documentation](https://econcz.github.io/LPPinv.jl/stable/) describes the method, the examples and every argument:
+The [development documentation](https://econcz.github.io/LPPinv.jl/dev/) follows `main`. The [stable documentation](https://econcz.github.io/LPPinv.jl/stable/) covers the latest release:
 
 - [How LPPinv Works](https://econcz.github.io/LPPinv.jl/stable/method/)
 - [Examples](https://econcz.github.io/LPPinv.jl/stable/examples/)
